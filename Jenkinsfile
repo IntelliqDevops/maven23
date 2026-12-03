@@ -21,24 +21,24 @@ pipeline
         {
             steps
             {
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '58acdc4f-cf12-4133-ae96-5b8d4d34afef', path: '', url: 'http://40.67.177.255:8080')], contextPath: 'mytestapp', war: '**/*.war'
+                sh 'scp /var/lib/jenkins/workspace/DeclarativePipeline2/webapp/target/webapp.war azureuser@40.67.177.255:/var/lib/tomcat10/webapps/test1.war'
             }
         }
         stage('Testing')
         {
             steps
             {
-                git 'https://github.com/IntelliqDevops/FunctionalTesting.git'
-                sh 'java -jar /var/lib/jenkins/workspace/DeclarativePipeline1/testing.jar'
+            git 'https://github.com/IntelliqDevops/FunctionalTesting.git'
+            sh 'java -jar /var/lib/jenkins/workspace/DeclarativePipeline2/testing.jar'
             }
         }
         stage('Delivery')
         {
             steps
             {
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: '58acdc4f-cf12-4133-ae96-5b8d4d34afef', path: '', url: 'http://20.98.130.247:8080')], contextPath: 'myprodapp', war: '**/*.war'
+                
+sh 'scp /var/lib/jenkins/workspace/DeclarativePipeline2/webapp/target/webapp.war azureuser@20.98.130.247:/var/lib/tomcat10/webapps/prod1.war'
             }
         }
     }
 }
-
